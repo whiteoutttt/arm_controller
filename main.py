@@ -1,35 +1,12 @@
 #!/usr/bin/env pybricks-micropython
-from pybricks.hubs import EV3Brick
-from pybricks.ev3devices import (
-    Motor,
-    TouchSensor,
-    ColorSensor,
-    InfraredSensor,
-    UltrasonicSensor,
-    GyroSensor,
-)
-from pybricks.parameters import Port, Stop, Direction, Button, Color
-from pybricks.tools import wait, StopWatch, DataLog
-from pybricks.robotics import DriveBase
-from pybricks.media.ev3dev import SoundFile, ImageFile
+# This program requires LEGO EV3 MicroPython v2.0 or higher.
 import init as robot
 import time
 
-
-# This program requires LEGO EV3 MicroPython v2.0 or higher.
-
-
-ev3 = EV3Brick()
-
 if __name__ == "__main__":
     robot.main() # This function sets all the moters to their limits and zeros them at the limits & opens the claw
-    
-
     # Main loop
     while True: # Restarts the loop so we dont have to re-program the box every rerun
- # if the button isnt being pressed, do nothing.
-        
-
 
         robot.base_Motor.run_target(1000, 0) # put the base in a known position
         time.sleep(2)
@@ -47,4 +24,4 @@ if __name__ == "__main__":
         robot.gripper_Motor.run_target(-500, -90) # Release the brick
         robot.elbow_Motor.run_target(200, 0) # Get the claw out of the way
 
-         # Celebrate and restart the loop 
+         # Restart the main loop

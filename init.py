@@ -15,7 +15,7 @@ from pybricks.media.ev3dev import SoundFile, ImageFile
 import sys
 
 # Module-level device variables (initialized in main)
-ev3 = EV3Brick()
+global ev3 = EV3Brick()
 gripper_Motor = None
 elbow_Motor = None
 base_Motor = None
@@ -32,7 +32,7 @@ def main():
     gripper_Motor = Motor(Port.A)
     elbow_Motor = Motor(Port.B, Direction.COUNTERCLOCKWISE)
     base_Motor = Motor(Port.C, Direction.COUNTERCLOCKWISE)
-
+    
     base_switch = TouchSensor(Port.S1)
     elbow_sensor = ColorSensor(Port.S3)  # Expects WHITE when arm is fully up
 
